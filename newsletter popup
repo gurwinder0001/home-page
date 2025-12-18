@@ -1,0 +1,159 @@
+{% if request.page_type == 'index' %}
+
+<div class="help-popup" id="helpPopup">
+  <div class="help-popup-content">
+    <button class="help-close" aria-label="Close popup">&times;</button>
+
+    <h4>May I help you?</h4>
+    <p>What are you looking for?</p>
+
+    <input 
+      type="text" 
+      id="helpInput"
+      placeholder="Type here..." 
+    />
+
+    <p class="help-error" id="helpError">
+      Please tell us what you’re looking for.
+    </p>
+
+    <button class="help-submit" id="helpSubmit">
+      Submit
+    </button>
+  </div>
+</div>
+
+<style>
+/* Overlay */
+.help-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* Popup box */
+.help-popup-content {
+  background: #fffde7;
+  width: 92%;
+  max-width: 420px;
+  padding: 28px 24px;
+  border-radius: 16px;
+  text-align: center;
+  position: relative;
+  animation: popupFade 0.3s ease;
+}
+
+@keyframes popupFade {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Headings */
+.help-popup-content h4 {
+  margin-bottom: 6px;
+  font-size: 22px;
+  color: #138041;
+}
+
+.help-popup-content p {
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+
+/* Input */
+.help-popup-content input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: 2px solid #138041;
+  outline: none;
+}
+
+/* Error */
+.help-error {
+  display: none;
+  color: #c62828;
+  font-size: 14px;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+.help-popup-content input.error {
+  border-color: #c62828;
+}
+
+/* Submit */
+.help-submit {
+  background: #138041;
+  color: #ffffff;
+  padding: 14px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 6px;
+}
+
+/* Close */
+.help-close {
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #138041;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  // Auto open popup after page load
+  setTimeout(function () {
+    const popup = document.getElementById('helpPopup');
+    if (popup) popup.style.display = 'flex';
+  }, 700);
+
+  // Submit handler
+  document.getElementById('helpSubmit').addEventListener('click', function () {
+    const input = document.getElementById('helpInput');
+    const error = document.getElementById('helpError');
+    const value = input.value.trim();
+
+    if (!value) {
+      error.style.display = 'block';
+      input.classList.add('error');
+      input.focus();
+      return;
+    }
+
+    // Valid input → close popup
+    error.style.display = 'none';
+    input.classList.remove('error');
+    document.getElementById('helpPopup').style.display = 'none';
+
+    console.log('Customer is looking for:', value);
+  });
+
+  // Close popup (X or outside click)
+  document.addEventListener('click', function(e) {
+    if (
+      e.target.classList.contains('help-close') ||
+      e.target.id === 'helpPopup'
+    ) {
+      document.getElementById('helpPopup').style.display = 'none';
+    }
+  });
+
+});
+</script>
+
+{% endif %}
